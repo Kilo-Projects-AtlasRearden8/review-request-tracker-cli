@@ -20,6 +20,7 @@ DATA_FILE = os.environ.get("ARC_DATA_FILE", "arc_requests.json")
 
 VALID_STATUSES = ("pending", "sent", "followed_up", "completed", "cancelled")
 VALID_RESULTS = ("accepted", "declined", "ignored", "received")
+DATE_FORMAT = "%Y-%m-%d"
 
 TRANSITIONS: Dict[str, set] = {
     "pending": {"sent", "cancelled"},
@@ -74,6 +75,15 @@ def validate_result(result: Optional[str]) -> None:
         )
 
 
+def validate_date(date_sent: str) -> None:
+    try:
+        datetime.strptime(date_sent, DATE_FORMAT)
+    except (ValueError, TypeError):
+        raise ValueError(
+            f"Invalid date: {date_sent!r}. Use YYYY-MM-DD (e.g. 2026-12-01)."
+        )
+
+
 def _find(data: Dict[str, Any], record_id: int) -> Optional[Dict[str, Any]]:
     for r in data["records"]:
         if r["id"] == record_id:
@@ -91,6 +101,7 @@ def add_record(
 ) -> Dict[str, Any]:
     validate_status(status)
     validate_result(result)
+    validate_date(date_sent)
     if result is not None and status != "completed":
         raise ValueError("A result can only be set when status is 'completed'")
     record: Dict[str, Any] = {
@@ -287,6 +298,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         return args.func(args)
     except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except (OSError, json.JSONDecodeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
 

@@ -10,8 +10,10 @@ accounts, no API keys, no network access.
 Files:
 - `idea.md` — quality-gate idea record (VERDICT: BUILD)
 - `arc_tracker.py` — CLI (commands: add, list, status, result, remove, export)
-- `test_arc_tracker.py` — pytest suite covering status logic (36 tests)
-- `README.md` — usage with copy-paste commands, credits Asdale Dynamics, LLC
+- `test_arc_tracker.py` — pytest suite covering status logic, input validation,
+  add/remove/export behavior, and JSON save/load (46 tests)
+- `README.md` — usage with copy-paste commands, worked example, troubleshooting,
+  credit to Asdale Dynamics, LLC
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC
 - `.gitignore` — excludes cache/data files
 - `STATUS.md` — this file
@@ -41,11 +43,14 @@ ARC_DATA_FILE=/tmp/arc_test.json ./arc_tracker.py ...
 
 ## Verification results
 
-- `python3 -m pytest`: 36 passed (status transitions, validation, add/result/remove/export rules, load/save round-trip)
-- CLI smoke test: add/list/status/result/export all work; invalid transitions rejected with a clear error and non-zero exit
+- `python3 -m pytest`: 46 passed (status transitions, date validation, input
+  validation, add/result/remove/export rules, load/save round-trip)
+- CLI smoke test: add/list/status/result/export all work; invalid dates,
+  invalid statuses/results, and illegal transitions are rejected with a clear
+  error and non-zero exit
 - LICENSE copyright line is exactly `Copyright (c) 2026 Asdale Dynamics, LLC`
 - Asdale Dynamics, LLC credited in README.md
-- README.md has a Usage section with copy-paste commands
+- README.md has a Usage section with copy-paste commands plus a worked example
 - No stubs, TODOs, or placeholder content
 - No `.github/workflows` files; no remote repo; nothing pushed or published
 

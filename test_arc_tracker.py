@@ -69,6 +69,39 @@ def test_validate_result_rejects_invalid():
         arc_tracker.validate_result("maybe")
 
 
+# --- date validation ---
+
+
+@pytest.mark.parametrize(
+    "date_sent,ok",
+    [
+        ("2026-12-01", True),
+        ("2026-01-31", True),
+        ("2026-12-16", True),
+        ("not-a-date", False),
+        ("2026-13-01", False),
+        ("2026-12-32", False),
+        ("12-01-2026", False),
+        ("", False),
+        (None, False),
+    ],
+)
+def test_validate_date(date_sent, ok):
+    if ok:
+        arc_tracker.validate_date(date_sent)  # should not raise
+    else:
+        with pytest.raises(ValueError, match="Invalid date"):
+            arc_tracker.validate_date(date_sent)
+
+
+def test_add_record_rejects_invalid_date(tmp_datafile):
+    data = fresh_data()
+    with pytest.raises(ValueError, match="Invalid date"):
+        arc_tracker.add_record(
+            data, "Book", "Reviewer", "not-a-date", "pending", None
+        )
+
+
 # --- add_record rules ---
 
 
