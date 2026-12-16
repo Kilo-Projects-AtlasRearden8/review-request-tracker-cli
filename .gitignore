@@ -1,7 +1,11 @@
-__pycache__/
 *.pyc
-.pytest_cache/
 .arc_requests.json
-arc_requests.json
-arc_requests.csv
 .env
+.env.*
+.pytest_cache/
+.venv/
+__pycache__/
+arc_requests.csv
+arc_requests.json
+dist/*.tmp
+node_modules/
